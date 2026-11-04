@@ -1,0 +1,37 @@
+{
+  "images": {
+    "musketeer-normal": "res://assets/musketeer/musketeer-normal.png",
+    "musketeer-evolution": "res://assets/musketeer/musketeer-evolution.png",
+    "musketeer-hero": "res://assets/musketeer/musketeer-hero.png",
+    "musketeer-normal-emote": "res://assets/musketeer/official/normal-emote.png",
+    "musketeer-evolution-emote": "res://assets/musketeer/official/evolution-emote.png",
+    "musketeer-hero-emote": "res://assets/musketeer/official/hero-emote.png",
+    "trusty-turret": "res://assets/musketeer/official/turret.png"
+  },
+  "bodySize": 135,
+  "turretSize": 130,
+  "bubbleDurationSeconds": 3.5,
+  "families": {
+    "musketeer": {
+      "kind": "emote",
+      "forms": {
+        "normal": {"texture":"musketeer-normal-emote","sound":"","animation":"static_pop"},
+        "evolution": {"texture":"musketeer-evolution-emote","sound":"musketeer_emote_evolution","animation":"static_pop"},
+        "hero": {"texture":"musketeer-hero-emote","sound":"musketeer_emote_hero","animation":"static_pop"}
+      }
+    }
+  },
+  "sounds": {
+    "musketeer_fire":"musketeer_fire.ogg",
+    "musketeer_hit":"musketeer_hit.ogg",
+    "musketeer_deploy":"musketeer_deploy.ogg",
+    "musketeer_evolution":"musketeer_evolution.ogg",
+    "musketeer_sniper_fire":"musketeer_sniper_fire.ogg",
+    "musketeer_sniper_hit":"musketeer_sniper_hit.ogg",
+    "musketeer_hero":"musketeer_hero.ogg",
+    "musketeer_turret_deploy":"musketeer_turret_deploy.ogg",
+    "musketeer_turret_fire":"musketeer_turret_fire.ogg",
+    "musketeer_emote_evolution":"musketeer_emote_evolution.ogg",
+    "musketeer_emote_hero":"musketeer_emote_hero.ogg"
+  }
+}

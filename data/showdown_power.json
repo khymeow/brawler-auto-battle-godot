@@ -1,0 +1,23 @@
+{
+  "powerBoxCount": 15,
+  "powerBoxMaxHealth": 3000,
+  "powerBoxDisplaySize": 150,
+  "powerBoxCollisionRadius": 65,
+  "powerBoxBoundarySafetyMargin": 40,
+  "powerBoxMinCenterDistance": 225,
+  "powerBoxSpawnMinDistance": 375,
+  "randomAttemptsPerBox": 120,
+  "energyCubeDisplaySize": 112.5,
+  "energyCubePickupRadius": 45,
+  "powerIncreasePerCube": 0.1,
+  "energyCubeDetectionRadius": 720,
+  "powerBoxDetectionRadius": 960,
+  "objectiveReleaseMultiplier": 1.25,
+  "objectiveScanIntervalMs": 200,
+  "overheadIconSize": 72,
+  "overheadTextFontSize": 40,
+  "overheadTextStrokeThickness": 8,
+  "overheadIconOffsetX": -44,
+  "overheadTextOffsetX": 2,
+  "overheadOffsetY": 66
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "res://assets/ui/lobby-v2.png",
+    "kind": "AI-generated original environment illustration",
+    "tool": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Asset type: polished portrait background illustration for an existing Chinese mobile auto-battle arena game menu. Create an ORIGINAL premium game environment, no recognizable characters. A sunlit miniature battle arena in a friendly stylized 3D painted game style: warm sandstone walls and blue cloth banners at the sides, lush trimmed green grass, a small raised round combat platform in the middle distance, distant forested hills and soft blue sky. Bold readable chunky shapes, tasteful hand-painted material textures, soft ambient occlusion, beautiful art directed lighting, coherent teal blue and warm amber palette. Portrait 9:16 composition, view slightly above the arena. Most illustrative detail in the top 55 percent, lower 45 percent transitions naturally into a dark navy blue foreground/shadow area with very low detail for live game menu cards to be added by code. No user interface, no buttons, no lettering, no typography, no logos, no watermarks. Do not draw any people, animals, weapons or towers in the playable foreground. High-end professional casual game lobby environment illustration.",
+    "usage": "Portrait game lobby, versioned new asset; no existing character replaced",
+    "sha256": "4002fffbb5643e9fbb0828e3df0f3570ab37e7b0e28ad3486473cf9920d175d7",
+    "date": "2026-11-03"
+  },
+  {
+    "path": "res://assets/ui/arena-mark.svg",
+    "kind": "Original code-native vector",
+    "tool": "repo SVG",
+    "usage": "Application window icon",
+    "sha256": "dafc25a46fba348c51a4195776bfd70a8a9406faf77dde28ca9805118755bc04",
+    "date": "2026-11-03"
+  },
+  {
+    "path": "res://assets/ui/slider-knob.svg",
+    "kind": "Original code-native vector",
+    "tool": "repo SVG",
+    "usage": "Damage slider thumb",
+    "sha256": "bab70f9d1bfedeb80ad6084165c7f38aba29c5600ac5402ce2a50fbbdacb1fcf",
+    "date": "2026-11-03"
+  }
+]

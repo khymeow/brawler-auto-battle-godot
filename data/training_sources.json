@@ -1,0 +1,41 @@
+[
+  {
+    "sha256": "e1ce98b085ad540d50cdb45f9edd15ee539c6249fa41d84386ebe56653dbdf3c",
+    "usage": "Training battle central King Tower",
+    "asset_id": 50633,
+    "source": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=King%20Tower",
+    "path": "res://assets/training/king.png",
+    "name": "Tower_Skin_Royal_Arena_King",
+    "downloaded": "2026-10-28",
+    "cdn": "https://media.ffycdn.net/eu/supercell/4fdaotAxZ8qUbNmWiE1t.png?width=800",
+    "catalog_original_name": "Tower_Skin_Royal_Arena_King",
+    "cdn_response_filename": "4fdaotAxZ8qUbNmWiE1t.png",
+    "variant": "official CDN PNG display rendition, original full-resolution file not claimed"
+  },
+  {
+    "sha256": "a87db88db5155992d1809e45854e81c8bbf8a7fe21e169b3bfe056196c478bb4",
+    "usage": "Training selection illustration",
+    "asset_id": 60947,
+    "source": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=Arena",
+    "path": "res://assets/training/arena.png",
+    "name": "Boot Camp Arena",
+    "downloaded": "2026-10-28",
+    "cdn": "https://media.ffycdn.net/eu/supercell/h43m43X9MGg7mwNucToy.png?width=800",
+    "catalog_original_name": "Boot Camp Arena",
+    "cdn_response_filename": "h43m43X9MGg7mwNucToy.png",
+    "variant": "official CDN PNG display rendition, original full-resolution file not claimed"
+  },
+  {
+    "sha256": "7f33580661c4896df7e79cfcec3ca018fb5dbf7002851628ff6ad40fe7ba188d",
+    "usage": "Training HUD and completion",
+    "asset_id": 60956,
+    "source": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=Crown",
+    "path": "res://assets/training/crown.png",
+    "name": "Blue Crown 1",
+    "downloaded": "2026-10-28",
+    "cdn": "https://media.ffycdn.net/eu/supercell/m1xRh8chWGRUyA5BcuWA.png?width=800",
+    "catalog_original_name": "Blue Crown 1",
+    "cdn_response_filename": "m1xRh8chWGRUyA5BcuWA.png",
+    "variant": "official CDN PNG display rendition, original full-resolution file not claimed"
+  }
+]

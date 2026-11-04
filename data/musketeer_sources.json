@@ -1,0 +1,161 @@
+[
+  {
+    "original_name": "emote_musketeer_blow",
+    "sha256": "53d3d292b22f7c612143b3a94627b7765bf20cdbfdca33b68ab66bfb3fc13bb9",
+    "source": "https://media.ffycdn.net/eu/supercell/FZDMeg3jCecYFUfD1WUo.png",
+    "path": "res://assets/musketeer/official/normal-emote.png",
+    "type": "official_fankit_png",
+    "page": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=emote_musketeer_blow",
+    "asset_id": 50825
+  },
+  {
+    "original_name": "Emote_MusketeerEvo_ShootInRange",
+    "sha256": "42f7af66322f0bcb87e9c96e009b5358d26e17f87bd0724fc64db0d08366b7d2",
+    "source": "https://media.ffycdn.net/eu/supercell/DEBwc2Y6ZycKhwtNcVWK.png",
+    "path": "res://assets/musketeer/official/evolution-emote.png",
+    "type": "official_fankit_png",
+    "page": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=Emote_MusketeerEvo_ShootInRange",
+    "asset_id": 80234
+  },
+  {
+    "original_name": "emotes_heromusketeer_blowsmoke_dl",
+    "sha256": "ab7eeeaa70fe891ec79929efa1c25ce0bf53c627b79f09dc4befeb45a0976491",
+    "source": "https://media.ffycdn.net/eu/supercell/WUeqBmE1FUjFmaCC6KUB.png",
+    "path": "res://assets/musketeer/official/hero-emote.png",
+    "type": "official_fankit_png",
+    "page": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=emotes_heromusketeer_blowsmoke_dl",
+    "asset_id": 124462
+  },
+  {
+    "original_name": "Musketeer_Pose02_4K_turret",
+    "sha256": "54d3e93678a784856e0a575c9c434139511add2755af795cf17ac2537aeeb273",
+    "source": "https://media.ffycdn.net/eu/supercell/XUQ5iwEWctWc6X88yqdd.png?width=800",
+    "path": "res://assets/musketeer/official/turret.png",
+    "type": "official_fankit_png",
+    "page": "https://fankit.supercell.com/d/BmehSDJrZNff/game-assets-1?q=Musketeer_Pose02_4K_turret",
+    "asset_id": 124531
+  },
+  {
+    "original_name": "Cards/Musketeer/evo_musketeer_hit_01.ogg",
+    "sha256": "350d4d7ebab0402a68fd791a9f404749327580b63a6011c00eb0f96c86a9071d",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/evo_musketeer_hit_01.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_sniper_hit.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_sniper_hit"
+  },
+  {
+    "original_name": "Emotes/Musketeer/blowsmoke.ogg",
+    "sha256": "1a47f8ebb721d26844f623466c501c04cae5b0d5f292a23eda9b2dea0b1cb31c",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Emotes/Musketeer/blowsmoke.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_emote_hero.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_emote_hero"
+  },
+  {
+    "original_name": "Cards/Musketeer/evo_musketeer_fire_01.ogg",
+    "sha256": "3647de8424a2e51bef675f3cb0d589bd5991b61477cf1446c362a170e0e89c48",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/evo_musketeer_fire_01.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_sniper_fire.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_sniper_fire"
+  },
+  {
+    "original_name": "Cards/Musketeer/musket_impact_01.ogg",
+    "sha256": "1705b5148509c8ef3475e170d61654c7076a1557a6deb549de1da3a68bc9c360",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/musket_impact_01.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_hit.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_hit"
+  },
+  {
+    "original_name": "Cards/Musketeer/musketeer_deploy_01.ogg",
+    "sha256": "2d9d61a731bc5a965abc747e4131ef7dab75a054675b19719abeea6f984905b9",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/musketeer_deploy_01.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_deploy.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_deploy"
+  },
+  {
+    "original_name": "Cards/Musketeer/card_hero_musketeer_deploy_jingle_stereo.ogg",
+    "sha256": "151131c4c84a294ad460bc4464274a2b95e022534e557c8627431ab11dfaee8a",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/card_hero_musketeer_deploy_jingle_stereo.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_hero.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_hero"
+  },
+  {
+    "original_name": "Cards/Musketeer/card_hero_musketeer_skill_deploy.ogg",
+    "sha256": "fc282ae602a13d294d4dd7bd6dc2d728e4ed2fcf7cf10caef1872d03c82dc115",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/card_hero_musketeer_skill_deploy.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_turret_deploy.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_turret_deploy"
+  },
+  {
+    "original_name": "Cards/Musketeer/card_hero_musketeer_turret_shot.ogg",
+    "sha256": "6281df7257205cc8760b9fb321e3226d37c7d1aa5f300288134a1cf85c5d8ae1",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/card_hero_musketeer_turret_shot.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_turret_fire.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_turret_fire"
+  },
+  {
+    "original_name": "Cards/Musketeer/evo_musketeer_deploy_sfx_01.ogg",
+    "sha256": "e99348c329a1b4ea43fd361499c0a370fdf626bfc158dbe64ef2048641e7b67f",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/evo_musketeer_deploy_sfx_01.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_evolution.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_evolution"
+  },
+  {
+    "original_name": "Emotes/Musketeer/evo_shootinrange.ogg",
+    "sha256": "dc41fc340a19f2375f852c52cfb98f5b0d28d72a9cb2824fbda7bb856fcaf73d",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Emotes/Musketeer/evo_shootinrange.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_emote_evolution.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_emote_evolution"
+  },
+  {
+    "original_name": "Cards/Musketeer/musket_fire_02.ogg",
+    "sha256": "f438e1c2f48ea98dbddda726e52d1ea4581f3203c3ea96134f0d3484cbbf4e23",
+    "source": "https://raw.githubusercontent.com/Henrylq/Clash-Royale-SFX/master/Cards/Musketeer/musket_fire_02.ogg",
+    "path": "res://assets/musketeer/audio/musketeer_fire.ogg",
+    "type": "third_party_archive_of_game_audio",
+    "page": "https://github.com/Henrylq/Clash-Royale-SFX",
+    "event": "musketeer_fire"
+  },
+  {
+    "path": "res://assets/musketeer/musketeer-normal.png",
+    "type": "ai_style_adaptation",
+    "source": "User supplied three-form reference and existing Shelly ball style",
+    "tool": "built-in image_gen",
+    "prompt": "assets/musketeer/source/ART_PROMPTS.md",
+    "sha256": "5bfd083babe730ddf6ec11ddb77757c9b47fbf3f25da3dd3dc824901bb9990f6"
+  },
+  {
+    "path": "res://assets/musketeer/musketeer-evolution.png",
+    "type": "ai_style_adaptation",
+    "source": "User supplied three-form reference and existing Shelly ball style",
+    "tool": "built-in image_gen",
+    "prompt": "assets/musketeer/source/ART_PROMPTS.md",
+    "sha256": "90ec0fcbaca8b57fbd5dda6a600fb3ca242dec01242b2cb1cc92ec9f5513970a"
+  },
+  {
+    "path": "res://assets/musketeer/musketeer-hero.png",
+    "type": "ai_style_adaptation",
+    "source": "User supplied three-form reference and existing Shelly ball style",
+    "tool": "built-in image_gen",
+    "prompt": "assets/musketeer/source/ART_PROMPTS.md",
+    "sha256": "628eda44dd00a93f228c29067b782ccdbf8b23049b89b8b357402387cd6c4c14"
+  }
+]

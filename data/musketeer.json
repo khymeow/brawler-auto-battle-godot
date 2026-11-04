@@ -1,0 +1,63 @@
+{
+  "base": {
+    "family": "musketeer",
+    "archetype": "shooter",
+    "attackTrigger": "ranged",
+    "maxHealth": 6200,
+    "baseMoveSpeed": 230,
+    "collisionRadius": 67.5,
+    "normalAttackRange": 700,
+    "normalAttackCooldownMs": 1000,
+    "normalAttackDamage": 2200,
+    "projectileSpeed": 1000,
+    "projectileRadius": 12.5,
+    "normalPredictionMin": 0.12,
+    "normalPredictionMax": 0.28,
+    "normalPredictionMaxLead": 85,
+    "normalAimJitterDegrees": 1.2,
+    "evolutionRequiredNormalHits": 3,
+    "sniperAmmo": 3,
+    "sniperDamage": 2880,
+    "sniperMaxRange": 2200,
+    "sniperAimAngleLimitDegrees": 90,
+    "sniperCollisionTolerance": 8,
+    "sniperProjectileSpeed": 18000,
+    "sniperReselectDelayMs": 300,
+    "sniperPredictionMaxMs": 800,
+    "sniperInitialOffsetDegrees": 12,
+    "heroUnlockDelayMs": 5000,
+    "heroAbilityMaxUses": 1,
+    "turretDeployDistance": 350,
+    "turretDeployTimeMs": 1000,
+    "turretMaxHealth": 4200,
+    "turretCollisionRadius": 55,
+    "turretLifetimeMs": 0,
+    "turretRange": 467,
+    "turretAttackCooldownMs": 500,
+    "turretAttackDamage": 650,
+    "turretSpawnDamage": 900,
+    "turretSpawnDamageRadius": 155,
+    "turretProjectileSpeed": 1000,
+    "turretProjectileRadius": 9,
+    "turretDeployFallbackDelayMs": 2000,
+    "turretSpaceMargin": 8,
+    "turretDeployAnglesDegrees": [0, 20, -20, 40, -40, 70, -70, 90, -90]
+  },
+  "routes": {
+    "musketeer_evolution": {
+      "id": "musketeer_evolution",
+      "displayName": "觉醒火枪手",
+      "route": "evolution",
+      "description": "普攻命中3次觉醒，获得3发固定预瞄狙击弹。",
+      "portrait": "musketeer-evolution"
+    },
+    "musketeer_hero": {
+      "id": "musketeer_hero",
+      "displayName": "精英火枪手",
+      "route": "hero",
+      "description": "存活5秒后可部署一次炮台，无时限，可被摧毁。",
+      "portrait": "musketeer-hero"
+    }
+  },
+  "provisional": ["normalPredictionMin", "normalPredictionMax", "normalPredictionMaxLead", "normalAimJitterDegrees", "sniperProjectileSpeed", "sniperReselectDelayMs", "sniperPredictionMaxMs", "sniperInitialOffsetDegrees", "turretProjectileSpeed", "turretProjectileRadius", "turretDeployFallbackDelayMs", "turretSpaceMargin", "turretDeployAnglesDegrees"]
+}

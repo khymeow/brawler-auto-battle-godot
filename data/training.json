@@ -1,0 +1,14 @@
+{
+  "note": "Training-only provisional arena, cadence and respawn defaults. Tower HP/damage specified by user.",
+  "arena": [180, 280, 3480, 1320],
+  "spawnRadius": 510,
+  "respawnDelayMs": 1500,
+  "orbitRatio": 0.75,
+  "tower": {
+    "displayName": "国王塔", "maxHealth": 28000, "baseMoveSpeed": 0,
+    "collisionRadius": 125, "normalAttackRange": 1450,
+    "normalAttackDamage": 220, "normalAttackCooldownMs": 1000,
+    "projectileSpeed": 1000, "projectileRadius": 14,
+    "displayWidth": 290, "displayHeight": 330
+  }
+}
