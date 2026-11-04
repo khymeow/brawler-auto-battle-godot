@@ -1,0 +1,54 @@
+[
+  {
+    "original_name": "nougat-extrablack.ttf",
+    "path": "res://assets/official_fankit/fonts/nougat-extrablack.ttf",
+    "source_page": "https://fankit.supercell.com/d/YvtsWV4pUQVm/font#/basics/brawl-stars-fonts",
+    "asset_id": 5905,
+    "bytes": 33284,
+    "sha256": "45230d8ce30c274a6a3a48bb4a966069fd200a45cfbc1d559595389e6084a763",
+    "use": "标题/按钮/世界生命和伤害数字/排名",
+    "integrated": true,
+    "format": "TrueType",
+    "original_archive": "originals/nougat-extrablack.zip"
+  },
+  {
+    "original_name": "lilitaone-regular.ttf",
+    "path": "res://assets/official_fankit/fonts/lilitaone-regular.ttf",
+    "source_page": "https://fankit.supercell.com/d/YvtsWV4pUQVm/font#/basics/brawl-stars-fonts",
+    "asset_id": 5906,
+    "bytes": 47952,
+    "sha256": "b7d0b3091529be91e8dde85ff0dceea80f55c99857ed8a04034e67c5cb4e94c9",
+    "use": "拉丁正文和HUD；中文回退Microsoft YaHei",
+    "integrated": true,
+    "format": "TrueType",
+    "original_archive": "originals/lilitaone-regular.zip"
+  },
+  {
+    "original_name": "showdown_icon.png",
+    "path": "res://assets/official_fankit/originals/showdown_icon.png",
+    "source_page": "https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets?q=Showdown",
+    "asset_id": 47951,
+    "bytes": 7348,
+    "sha256": "21ffde98ed930dcfdbfef0072d256eef85df93ee800524e201c49f309bc6a1e3",
+    "use": "大厅荒野模式卡及荒野结算",
+    "integrated": true,
+    "width": 159,
+    "height": 181,
+    "format": "PNG RGBA",
+    "source_file": "https://media.ffycdn.net/eu/supercell/gnLJuR1DyYLMjRS3WjLL.png"
+  },
+  {
+    "original_name": "icon_nano_power_cube.png",
+    "path": "res://assets/official_fankit/originals/icon_nano_power_cube.png",
+    "source_page": "https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets?q=cube",
+    "asset_id": 158698,
+    "bytes": 11054,
+    "sha256": "f58f85bf49c470405fd2b1af648a428c1d8c676f796447a8026bf30c4e809358",
+    "use": "仅下载比较：白色能力图标，不替换绿色掉落物",
+    "integrated": false,
+    "width": 240,
+    "height": 240,
+    "format": "PNG RGBA",
+    "source_file": "https://media.ffycdn.net/eu/supercell/iNz6XcgoyJs7GEH5Nt2P.png"
+  }
+]

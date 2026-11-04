@@ -1,3 +1,15 @@
+> 用户复核后的新授权：用户已明确回复“可以提交github了我检查完毕”。此前“P6仅本地、不再提交”的限制适用于审阅前阶段，现允许把已复核的P6版本追加提交至同一Private仓库main。原基线保留，不强推、不发布Release；保留本地原master与其他未提交工作。
+
+# P6 当前状态：已完成本地美术整合与回归（2026-11-04）
+
+- Private远程基线已成功备份并新裸拉取核验： https://github.com/khymeow/brawler-auto-battle-godot ，唯一提交692503617b4a385ce40025052d17aa180ac499ff，289个文件树逐项相同、fsck通过；原本地master/HEAD与Remote保留。
+- [x] 原工程/资产审计与11张修改前GPU图；[x] 官方分类实际检索；[x] 两字体与单人荒野图标下载/导入/实际使用；[x] 原生地面/中央Logo/边界、世界HUD/箱子能量反馈、三模式选择/结算统一。
+- [x] 11张同seed77修改后图；[x] Godot1271+299+244逻辑；[x] 649原生UI、43专项、92女枪/36训练检查、17UI/19技能画廊；[x] PCK构建/包内启动与三模式GPU运行；[x] 219原core/skills/data/assets哈希不变。
+- [x] 两场景各600真实GPU采样，P6平均4.33/4.97ms，P95为5.39/7.79ms，均无超过16.67ms帧；本机60FPS有余量，不作全设备保证。
+- 本轮首次字体无头导入曾原生异常退出，经实际图形导入后后续检查通过；一次测试工具热换渲染器卡住的采样已排除并独立进程重测。官方完整地面/战斗序列未匹配，依允许方案近似/沿用；主观美术/声音与极端拥挤世界姓名仍需体验，历史跨引擎差异未扩改。
+- 完整A–F验收、来源与限制：BrawlerAutoBattleGodot/docs/P6_DELIVERY.md；全部前后对照：BrawlerAutoBattleGodot/evidence/p6-compare.html；本轮文件清单：BrawlerAutoBattleGodot/P6_CHANGES.txt。
+- 阶段0以后无commit/push/sync/release，美术代码资源全在本地，原未提交工作保留；没有执行旧Web/npm或新建第二套游戏。下方“等待登录”为已解除历史记录。
+
 # PROJECT_STATUS.md
 
 ## 2026-11-04 P6阶段0：准备完成，远程备份尚未完成

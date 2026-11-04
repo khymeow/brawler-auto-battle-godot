@@ -8,10 +8,14 @@ const GOLD = Palette.GOLD
 const Effects = preload("res://ui/battle_vfx.gd")
 const MusketeerView = preload("res://ui/musketeer_view.gd")
 const TrainingView = preload("res://ui/training_view.gd")
+const WorldHUD = preload("res://ui/world_hud.gd")
+const ResourceView = preload("res://ui/resource_view.gd")
+var world_hud = WorldHUD.new()
+var resources = ResourceView.new()
 var training = TrainingView.new()
 var app
-var font = SystemFont.new()
-var bold = SystemFont.new()
+var font: Font
+var bold: Font
 var shell = Shell.new()
 var ui_clock = 0.0
 var textures: Dictionary = {}
@@ -21,14 +25,24 @@ var fx = Effects.new()
 var musketeer = MusketeerView.new()
 
 func _ready() -> void:
-	font.font_names = PackedStringArray(["Microsoft YaHei","sans-serif"])
-	bold.font_names = font.font_names
-	bold.font_weight = 700
+	var chinese = SystemFont.new()
+	chinese.font_names = PackedStringArray(["Microsoft YaHei","sans-serif"])
+	var chinese_bold = SystemFont.new()
+	chinese_bold.font_names = chinese.font_names
+	chinese_bold.font_weight = 700
+	font = load("res://assets/official_fankit/fonts/lilitaone-regular.ttf")
+	bold = load("res://assets/official_fankit/fonts/nougat-extrablack.ttf")
+	font.fallbacks = [chinese]
+	bold.fallbacks = [chinese_bold]
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	# Exported PCK directory entries contain remaps, not raw source filenames.
 	# Resolve original paths through Godot's importer using a saved manifest.
 	var manifest = JSON.parse_string(FileAccess.get_file_as_string("res://data/asset_manifest.json"))
 	for path in manifest:
+		# Retain old backgrounds on disk for comparison; don't upload unused large
+		# textures to the GPU after replacing them with the 768px ground tile.
+		if path.get_file().get_basename() in ["arena-light-green","arena-showdown-wide"]:
+			continue
 		textures[path.get_file().get_basename()] = load(path)
 	var official = JSON.parse_string(FileAccess.get_file_as_string("res://data/fankit_manifest.json"))
 	for item in official:
@@ -39,6 +53,8 @@ func _ready() -> void:
 		textures[key] = load(musketeer.config.images[key])
 	for key in ["king","arena","crown"]:
 		textures["training-"+key] = load("res://assets/training/"+key+".png")
+	textures["showdown_icon"] = load("res://assets/official_fankit/originals/showdown_icon.png")
+	textures["arena-ground"] = load("res://assets/ui/arena-ground.svg")
 	for key in ["lobby-v2"]:
 		textures[key] = load("res://assets/ui/"+key+".png")
 
@@ -56,7 +72,7 @@ func text(value: String, p: Vector2, size: int = 30, color: Color = Color.WHITE,
 	draw_string(font,p,value,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
 
 func bar(rect: Rect2, fraction: float, color: Color) -> void:
-	draw_style_box(Palette.box(Color("10232c"),Color("24414b"),1,4,false),rect)
+	draw_style_box(Palette.box(Palette.INK,Palette.INK,2,3,false),rect)
 	if fraction > 0:
 		var filled = Rect2(rect.position+Vector2.ONE,Vector2(maxf(1,(rect.size.x-2)*clampf(fraction,0,1)),maxf(1,rect.size.y-2)))
 		draw_style_box(Palette.box(color,color,0,3,false),filled)
@@ -93,6 +109,7 @@ func ability_hud(f, x: float, y: float, scale_factor: float = 1) -> void:
 		draw_arc(origin+Vector2(20,49)*scale_factor,27*scale_factor,0,TAU,32,color,2*scale_factor,true)
 
 func consume(events: Array, dt: float) -> void:
+	resources.observe(app.battle if app != null else null,dt)
 	fx.consume(app.battle if app != null else null,events,dt)
 	# Merge same-frame floats by runtime identity and type, as the original does.
 	var merged: Dictionary = {}
@@ -138,8 +155,8 @@ func draw_battle(b, wide: bool) -> void:
 	shell.frame(self,b,full)
 	if wide:
 		for rect in [Rect2(full.position,Vector2(full.size.x,b.arena.position.y-full.position.y)),Rect2(Vector2(full.position.x,b.arena.end.y),Vector2(full.size.x,full.end.y-b.arena.end.y)),Rect2(Vector2(full.position.x,b.arena.position.y),Vector2(b.arena.position.x-full.position.x,b.arena.size.y)),Rect2(Vector2(b.arena.end.x,b.arena.position.y),Vector2(full.end.x-b.arena.end.x,b.arena.size.y))]:
-			draw_rect(rect,Color(0.05,0.03,0.14,0.8))
-	draw_rect(b.arena,Color("d6c79a"),false,3)
+			shell.forbidden(self,rect)
+	draw_rect(b.arena,Color("335a29") if wide else Color("243521"),false,4)
 	fx.under(self,b)
 	musketeer.ground(self,b)
 	for field in b.effects.fields:
@@ -151,12 +168,7 @@ func draw_battle(b, wide: bool) -> void:
 	for meteor in b.effects.meteors:
 		fx.meteor(self,meteor,b.elapsed)
 	if b.resources != null:
-		for box in b.resources.boxes:
-			image("power-box",box.pos,Vector2.ONE*b.resources.config.powerBoxDisplaySize)
-			if box.health < box.max_health:
-				bar(Rect2(box.pos+Vector2(-75,87),Vector2(150,14)),float(box.health)/box.max_health,GOLD)
-		for cube in b.resources.cubes:
-			image("energy-cube",cube.pos,Vector2.ONE*b.resources.config.energyCubeDisplaySize)
+		resources.draw(self,b)
 	for ghost in b.effects.ghosts:
 		image("gus-ghost",ghost.pos,Vector2(85,115))
 	for grenade in b.effects.grenades:
@@ -193,23 +205,7 @@ func draw_battle(b, wide: bool) -> void:
 		if f.alive():
 			if (not f.shield.is_empty() and f.shield.current > 0) or f.incoming < 1:
 				draw_arc(p,f.config.collisionRadius+13,0,TAU,48,GOLD if f.id == "mortis" else BLUE,8,true)
-			var y = minf(f.pos.y+f.config.collisionRadius+26,full.end.y+25)
-			bar(Rect2(f.pos.x-78,y,156,16),float(f.health)/f.max_health,BLUE if b.training != null or f.slot == 0 else RED)
-			shell.title(self,str(f.health),Vector2(f.pos.x,y+39),23,Palette.PAPER)
-			if not f.shield.is_empty() and f.shield.current > 0:
-				text("("+str(f.shield.current)+")",Vector2(f.pos.x+90,y+18),25,BLUE)
-			if f.id == "gus":
-				for i in 3:
-					var cell = Rect2(f.pos.x-63+i*44,y-22,38,12)
-					draw_rect(cell,Color("f03d51") if f.ghost_ready else (GOLD if i < f.ghost_hits else Color(0,0,0,0)),true)
-					draw_rect(cell,Color("43506b"),false,2)
-			if f.id == "mortis":
-				bar(Rect2(f.pos.x-78,y-20,156,9),f.long_charge/f.config.mortisLongDashChargeDurationMs,GOLD)
-			if b.training != null and f in b.fighters:
-				shell.title(self,"P%d" % [f.slot+1],f.pos+Vector2(0,-f.config.collisionRadius-18),23,BLUE)
-			elif wide and f in b.fighters:
-				image("energy-cube",f.pos+Vector2(-44,-f.config.collisionRadius-66),Vector2(72,72))
-				text(str(f.cubes),f.pos+Vector2(2,-f.config.collisionRadius-54),40,Color.BLACK)
+			world_hud.draw(self,b,f,p,full,wide)
 	musketeer.summons(self,b)
 	for p in b.projectiles.items:
 		if p.source.begins_with("musketeer_"):
@@ -230,9 +226,7 @@ func draw_battle(b, wide: bool) -> void:
 	for effect in floats:
 		var content = ("−" if effect.kind == "damage" else "+")+str(effect.amount)
 		var at: Vector2 = effect.pos+Vector2(0,-110-effect.life*60)
-		var aligned = at-Vector2(font.get_string_size(content,HORIZONTAL_ALIGNMENT_LEFT,-1,32).x/2,0)
-		draw_string_outline(font,aligned,content,HORIZONTAL_ALIGNMENT_LEFT,-1,32,3,Color(0.02,0.05,0.06,0.9))
-		text(content,at,32,Color("ff394e") if effect.kind == "damage" else Color("138340"),true)
+		shell.title(self,content,at,37,Color("ff5c70") if effect.kind == "damage" else Color("85ed57"))
 	if b.training != null:
 		training.hud(self,b)
 		if app.paused:

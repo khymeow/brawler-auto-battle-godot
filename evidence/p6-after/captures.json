@@ -1,0 +1,19 @@
+{
+  "captures": [
+    "res://evidence/p6-after/01-home.png",
+    "res://evidence/p6-after/02-duel-select.png",
+    "res://evidence/p6-after/03-duel-battle.png",
+    "res://evidence/p6-after/09-duel-result.png",
+    "res://evidence/p6-after/04-showdown-select.png",
+    "res://evidence/p6-after/05-showdown-boxes.png",
+    "res://evidence/p6-after/06-cube-drop.png",
+    "res://evidence/p6-after/07-cube-picked.png",
+    "res://evidence/p6-after/08-melee.png",
+    "res://evidence/p6-after/10-late-shrink.png",
+    "res://evidence/p6-after/11-showdown-result.png"
+  ],
+  "errors": [],
+  "fixtures": "Same arranged scene script for before/after; no combat code modifications",
+  "godot": "4.7.2-stable (official)",
+  "seed": 77
+}

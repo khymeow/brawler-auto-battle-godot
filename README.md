@@ -1,3 +1,7 @@
+用户复核后已授权将当前P6版本追加提交至[同一Private仓库](https://github.com/khymeow/brawler-auto-battle-godot)。修改前基线6925036保留；下方“仅本地”是审阅前的阶段记录。
+
+P6已完成本地美术整合：[交付/验收/限制](docs/P6_DELIVERY.md)、[素材来源](docs/OFFICIAL_ASSET_MANIFEST.md)、[11场景前后对照](evidence/p6-compare.html)。官方字体/荒野图标已实际使用，暗草地和Logo保留，战斗与原数值未改。Private远程仅有修改前基线，后续工作未提交。
+
 # 荒野小球对战 · Godot 全功能迁移
 
 已完成[游戏视觉统一升级](ART_POLISH.md)：原创大厅、三模式选角、角色定位/选中反馈、HUD/暂停/声音状态和胜者/伤害榜；战斗地图按最新反馈恢复原图亮度与中央Logo。双击“启动游戏.cmd”即可体验，战斗规则与数值未改。`tools/godot.ps1 -Action Polish`运行原生输入/图形验收。

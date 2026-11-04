@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Run', 'Editor', 'Test', 'Build', 'Visual', 'Effects', 'Musketeer', 'Training', 'Polish', 'Verify')]
+    [ValidateSet('Run', 'Editor', 'Test', 'Build', 'Visual', 'Effects', 'Musketeer', 'Training', 'Polish', 'Art', 'Verify')]
     [string]$Action = 'Run',
     [string]$GodotPath = $env:GODOT4_BIN
 )
@@ -69,5 +69,8 @@ if ($Action -eq 'Training') {
 }
 if ($Action -eq 'Polish') {
     Invoke-CheckedGodot @('--script', 'res://tests/polish_ui.gd', '--', '--mute') 'polish-ui'
+}
+if ($Action -eq 'Art') {
+    Invoke-CheckedGodot @('--script', 'res://tests/official_art_ui.gd', '--', '--mute') 'p6-art-ui'
 }
 Write-Output "PASS: $Action"

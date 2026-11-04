@@ -32,6 +32,8 @@ func label(value: String, p: Vector2, font_size: int, color: Color, strong: bool
 	var use = bold if strong else face
 	if centered:
 		p.x -= use.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x/2
+	if strong:
+		draw_string_outline(use,p,value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,4,Palette.INK)
 	draw_string(use,p,value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
 
 func _draw() -> void:
@@ -40,7 +42,7 @@ func _draw() -> void:
 	var k = size.y/230.0
 	var border = Palette.GOLD if chosen else (accent if is_hovered() or has_focus() else Palette.LINE)
 	var fill = Palette.RAISED if is_hovered() else Palette.PANEL
-	draw_style_box(Palette.box(fill,border,3 if chosen else 2,roundi(16*k)),Rect2(Vector2.ZERO,size))
+	draw_style_box(Palette.box(fill,border,5 if chosen else 3,roundi(8*k)),Rect2(Vector2.ZERO,size))
 	if size.x/size.y > 1.6:
 		var center = Vector2(size.y*0.43,size.y*0.5)
 		if portrait != null:

@@ -1,0 +1,101 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "fixture": "Early 5-15.56s: same 10 real units including both Musketeer routes, 15 initial boxes, zero damage, original 16ms simulation per rendered frame; no simulation reduction",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "logical": "3840x2160",
+  "rows": [
+    {
+      "alive": 10,
+      "battle_rng": 545165650,
+      "boxes": 14,
+      "fps_from_mean": 219.51647837031,
+      "mean_frame_ms": 4.55546666666667,
+      "median_frame_ms": 4.456,
+      "over_16_67_ms": 0,
+      "p95_frame_ms": 6.347,
+      "peak_boxes": 15,
+      "peak_live_projectiles": 16,
+      "peak_live_summons": 2,
+      "peak_mines": 12,
+      "peak_visual_particles": 396,
+      "peak_world_cubes": 0,
+      "renderer": "baseline",
+      "sample_frames": 600,
+      "simulated_ms": 15560.0,
+      "texture_memory_bytes": 246001954.0
+    },
+    {
+      "alive": 10,
+      "battle_rng": 545165650,
+      "boxes": 14,
+      "fps_from_mean": 230.731248855957,
+      "mean_frame_ms": 4.33404666666667,
+      "median_frame_ms": 4.339,
+      "over_16_67_ms": 0,
+      "p95_frame_ms": 5.39,
+      "peak_boxes": 15,
+      "peak_live_projectiles": 16,
+      "peak_live_summons": 2,
+      "peak_mines": 12,
+      "peak_visual_particles": 396,
+      "peak_world_cubes": 0,
+      "renderer": "P6",
+      "sample_frames": 600,
+      "simulated_ms": 15560.0,
+      "texture_memory_bytes": 227924686.0
+    }
+  ],
+  "seed": 77,
+  "vsync": "disabled",
+  "window": "1440x810",
+  "late_comparison": {
+    "engine": "4.7.2-stable (official)",
+    "fixture": "Late 45-55.56s: 10 living heroes, original shrink leaves 5 boxes; up to 7 summons. Same seed/simulation and drawn frames before/after.",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "logical": "3840x2160",
+    "rows": [
+      {
+        "alive": 10,
+        "battle_rng": 2481884957,
+        "boxes": 5,
+        "fps_from_mean": 237.078435029445,
+        "mean_frame_ms": 4.21801333333333,
+        "median_frame_ms": 4.057,
+        "over_16_67_ms": 0,
+        "p95_frame_ms": 5.813,
+        "peak_live_projectiles": 11,
+        "peak_live_summons": 7,
+        "peak_visual_particles": 420,
+        "renderer": "baseline",
+        "sample_frames": 600,
+        "simulated_ms": 55560.0,
+        "texture_memory_bytes": 246657314.0
+      },
+      {
+        "alive": 10,
+        "battle_rng": 2481884957,
+        "boxes": 5,
+        "fps_from_mean": 201.328567215052,
+        "mean_frame_ms": 4.967005,
+        "median_frame_ms": 4.74,
+        "over_16_67_ms": 0,
+        "p95_frame_ms": 7.793,
+        "peak_live_projectiles": 11,
+        "peak_live_summons": 7,
+        "peak_visual_particles": 420,
+        "renderer": "P6",
+        "sample_frames": 600,
+        "simulated_ms": 55560.0,
+        "texture_memory_bytes": 227924686.0
+      }
+    ],
+    "seed": 77,
+    "vsync": "disabled",
+    "window": "1440x810"
+  },
+  "notes": [
+    "Before/after renderer sources only, no second game project. Early sample uses separate engine processes to avoid renderer hot-swap stalling; an interrupted hot-swap run is excluded.",
+    "Each row has 600 sampled real GPU frames after 60 warmup frames. Vsync disabled gives headroom, not a universal device guarantee.",
+    "Two matched scenes preserve identical final battle RNG and live projectile counts; zero damage is a fixture setting, not a production change."
+  ]
+}

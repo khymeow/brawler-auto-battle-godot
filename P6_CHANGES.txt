@@ -1,0 +1,49 @@
+P6 changes compared with baseline 692503617b4a385ce40025052d17aa180ac499ff; old user uncommitted changes excluded.
+All paths relative to BrawlerAutoBattleGodot; ../ indicates root project docs.
+
+MODIFIED README.md
+MODIFIED scenes/app.gd
+MODIFIED tests/polish_ui.gd
+MODIFIED tools/godot.ps1
+MODIFIED ui/arena_shell.gd
+MODIFIED ui/arena_theme.gd
+MODIFIED ui/battle_vfx.gd
+MODIFIED ui/hero_card.gd
+MODIFIED ui/legacy_view.gd
+MODIFIED ui/mode_card.gd
+MODIFIED ui/musketeer_view.gd
+MODIFIED ui/training_view.gd
+ADDED assets/official_fankit/fonts/lilitaone-regular.ttf
+ADDED assets/official_fankit/fonts/lilitaone-regular.ttf.import
+ADDED assets/official_fankit/fonts/nougat-extrablack.ttf
+ADDED assets/official_fankit/fonts/nougat-extrablack.ttf.import
+ADDED assets/official_fankit/originals/icon_nano_power_cube.png
+ADDED assets/official_fankit/originals/icon_nano_power_cube.png.import
+ADDED assets/official_fankit/originals/lilitaone-regular.zip
+ADDED assets/official_fankit/originals/nougat-extrablack.zip
+ADDED assets/official_fankit/originals/showdown_icon.png
+ADDED assets/official_fankit/originals/showdown_icon.png.import
+ADDED assets/ui/arena-ground.svg
+ADDED assets/ui/arena-ground.svg.import
+ADDED data/official_art_sources.json
+ADDED docs/OFFICIAL_ASSET_MANIFEST.md
+ADDED P6_CHANGES.txt
+ADDED docs/P6_DELIVERY.md
+ADDED docs/P6_VISUAL_COMPARISON.md
+ADDED docs/VISUAL_STYLE_GUIDE.md
+ADDED tests/official_art_ui.gd
+ADDED tests/official_art_ui.gd.uid
+ADDED ui/resource_view.gd
+ADDED ui/resource_view.gd.uid
+ADDED ui/world_hud.gd
+ADDED ui/world_hud.gd.uid
+MODIFIED ../PROJECT_STATUS.md
+MODIFIED ../TODO.md
+MODIFIED ../CHANGELOG.md
+MODIFIED ../CODEX_TASK.md
+MODIFIED ../README.md
+MODIFIED ../ACCEPTANCE.md
+MODIFIED ../DECISIONS.md
+
+Evidence added/updated: evidence/p6-before/* (11), p6-after/* (11), p6-compare.html, p6-art-ui.json and 8 p6-*.png fixtures, p6-performance*.json, p6-preservation.json, p6-baseline-github.png, p6-pack-*.png (3), suite logs and old suite captures refreshed.
+Ignored local tooling: .tools/p6_* / p6-* captures, hashes, baseline index/inventory/ZIP, remote bare verification objects and baseline renderer-only snapshots. No second game working project.

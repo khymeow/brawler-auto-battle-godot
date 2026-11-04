@@ -125,11 +125,12 @@ func mode_card(title: String, y: float, mode: String, description: String, icon:
 func show_menu() -> void:
 	stop_audio()
 	victory.clear()
+	view.resources.clear()
 	battle = null
 	page = "menu"
 	layout()
 	mode_card("1v1 对战",925,"duel_1v1","双雄交锋 · 支持三局两胜","shelly-ball-transparent",Palette.GOLD,"01")
-	mode_card("单人荒野决斗",1110,"solo_showdown","十位英雄 · 生存到最后","mortis-ball-transparent",Palette.BLUE,"02")
+	mode_card("单人荒野决斗",1110,"solo_showdown","十位英雄 · 生存到最后","showdown_icon",Palette.GREEN,"02")
 	mode_card("训练模式",1295,"training","同队演示 · 挑战中央国王塔","training-crown",Palette.GREEN,"03")
 	slider = HSlider.new()
 	slider.position = Vector2(115,1599)
@@ -334,6 +335,7 @@ func start_round() -> void:
 	battle = Battle.new(session.next_seed(),session.roster(),session.mode,session.damage_multiplier)
 	view.floats.clear()
 	view.fx.clear()
+	view.resources.clear()
 	layout()
 	if wide():
 		var action_y = 1990 if session.mode == "training" else 2034

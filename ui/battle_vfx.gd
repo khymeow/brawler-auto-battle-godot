@@ -87,7 +87,7 @@ func consume(b, events: Array, dt: float) -> void:
 			sparks(event.pos+direction*120,10,GOLD,direction)
 		elif event.kind == "damage":
 			flashes[event.uid] = 0.09
-			sparks(event.pos,7,GOLD)
+			sparks(event.pos,3,GOLD)
 		elif event.kind == "heal":
 			sparks(event.pos+Vector2(0,-35),5,Color("96ffc4"),Vector2.UP,0.45)
 		elif event.kind in ["landing","explosion"]:
@@ -284,7 +284,9 @@ func over(v, b) -> void:
 			continue
 		var fade = minf(1,(0.55-badge.life)/0.17)
 		var extent = 50*(0.8+0.2*sin(minf(1,badge.life/0.14)*PI/2))
-		var p: Vector2 = f.pos+Vector2(80,-99-badge.life*30)
+		# Keep transient cast icons beside the body, away from the overhead HP,
+		# shield amount and energy stack.
+		var p: Vector2 = f.pos+Vector2(f.config.collisionRadius+35,25+badge.life*10)
 		var key = "button_super" if badge.super else v.gadget_icons.get(badge.hero,"")
 		v.icon(key,p,extent,alpha(Color.WHITE,fade))
 

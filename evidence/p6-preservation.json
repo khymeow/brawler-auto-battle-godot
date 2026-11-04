@@ -1,0 +1,8 @@
+{
+  "compared_with": "692503617b4a385ce40025052d17aa180ac499ff",
+  "protected_file_count": 222,
+  "content_group_count": 219,
+  "changed": [],
+  "pass": true,
+  "includes": "219 original core/skills/data/assets plus project.godot, export_presets.cfg and main battle.tscn; all exact source SHA256 unchanged"
+}

@@ -1,0 +1,17 @@
+{
+  "captures": [
+    "res://evidence/p6-zero-energy.png",
+    "res://evidence/p6-one-energy.png",
+    "res://evidence/p6-box-hit.png",
+    "res://evidence/p6-box-break.png",
+    "res://evidence/p6-pickup-feedback.png",
+    "res://evidence/p6-rank-1.png",
+    "res://evidence/p6-rank-6.png",
+    "res://evidence/p6-rank-10.png"
+  ],
+  "checks": 43,
+  "engine": "4.7.2-stable (official)",
+  "failures": [],
+  "renderer": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "status": "PASS"
+}

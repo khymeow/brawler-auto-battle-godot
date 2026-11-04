@@ -39,9 +39,9 @@ func summons(v, b) -> void:
 		v.draw_set_transform(turret.pos,0,Vector2(-1 if turret.action.direction.x < 0 else 1,1))
 		v.draw_texture_rect(v.textures["trusty-turret"],Rect2(-size/2,size),false,Color(1.7,1.7,1.7,1) if v.fx.flashes.has(turret.uid) else Color.WHITE)
 		v.draw_set_transform(Vector2.ZERO)
-		var y: float = turret.pos.y+turret.config.collisionRadius+12
+		var y: float = turret.pos.y-turret.config.collisionRadius-24
 		v.bar(Rect2(turret.pos.x-62,y,124,11),float(turret.health)/turret.max_health,Color("ffd36a"))
-		v.text(str(turret.health),Vector2(turret.pos.x,y+33),23,Color.BLACK,true)
+		v.shell.title(v,str(turret.health),Vector2(turret.pos.x,y-10),23,Color.WHITE)
 
 func hud(v, f, origin: Vector2, scale_factor: float) -> void:
 	var m: Dictionary = f.musketeer

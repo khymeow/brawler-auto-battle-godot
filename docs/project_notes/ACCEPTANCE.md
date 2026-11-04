@@ -1,3 +1,7 @@
+# P6 Godot验收完成（2026-11-04）
+
+PASS：远程私有基线289文件核验；1814逻辑检查；649/43/92/36原生专项与17/19图；11组实机前后图；两场景本机60FPS余量；PCK及三模式包内GPU；219保护文件不变。BLOCKED（素材匹配）：未找到适用官方完整地面和技能序列，已完成允许的原生/沿用替代。具体PASS/FAIL/BLOCKED与限制见BrawlerAutoBattleGodot/docs/P6_DELIVERY.md。
+
 # ACCEPTANCE.md
 
 ## 2026-11-04 P6阶段0准备

@@ -2,7 +2,7 @@ extends RefCounted
 const P = preload("res://ui/arena_theme.gd")
 
 func panel(v, rect: Rect2, accent: Color = P.LINE, fill: Color = P.PANEL) -> void:
-	v.draw_style_box(P.box(fill,accent,2,20),rect)
+	v.draw_style_box(P.box(fill,P.INK,4,8),rect)
 
 func title(v, value: String, pos: Vector2, size: int, color: Color = P.PAPER, centered: bool = true) -> void:
 	var p = pos
@@ -76,14 +76,14 @@ func selection(v, wide: bool) -> void:
 		v.text("火枪手可在角色卡中选择觉醒 / 精英路线",Vector2(540,1598),22,P.MUTED,true)
 
 func frame(v, b, full: Rect2) -> void:
-	var stone = full.grow(18)
-	v.draw_style_box(P.box(Color("394f4b"),Color("75857a"),4,4),stone)
-	# Keep the user's original brightness and embedded center logo in every mode.
-	v.draw_texture_rect(v.textures["arena-light-green" if b.mode == "duel_1v1" else "arena-showdown-wide"],full,false)
-	v.draw_rect(full,Color(0.13,0.29,0.22,0.12),false,12)
-	for x in [full.position.x,full.end.x]:
-		for y in [full.position.y,full.end.y]:
-			v.draw_style_box(P.box(Color("b8b18a"),Color("d6c79a"),2,4),Rect2(Vector2(x-13,y-13),Vector2(26,26)))
+	# One cached native vector tile, no grid, no simulation objects or new collision.
+	v.draw_style_box(P.box(Color("536447"),P.INK,6,5),full.grow(18))
+	v.draw_texture_rect(v.textures["arena-ground"],full,true)
+	v.draw_rect(full,Color(0.12,0.23,0.11,0.25),false,12)
+	var logo_size = 48 if full.size.x < 1500 else 100
+	var logo = "@荒野小球对战"
+	var logo_pos = full.get_center()+Vector2(-v.bold.get_string_size(logo,HORIZONTAL_ALIGNMENT_LEFT,-1,logo_size).x/2,logo_size*0.35)
+	v.draw_string(v.bold,logo_pos,logo,HORIZONTAL_ALIGNMENT_LEFT,-1,logo_size,Color(0.18,0.28,0.12,0.20))
 	if b.mode == "training":
 		v.draw_arc(b.training.tower.pos,187,0,TAU,80,Color(0.23,0.42,0.25,0.32),3,true)
 		for angle in [0,PI/2,PI,PI*1.5]:
@@ -132,8 +132,11 @@ func result(v, b, wide: bool) -> void:
 	var heading: String = winning.config.displayName+" 获胜" if winning != null else "势均力敌 · 平局"
 	if wide:
 		panel(v,Rect2(820,220,2200,1670),P.GOLD)
-		title(v,"战斗结算",Vector2(1920,340),66,P.GOLD)
-		v.text("P1 第%d名   ·   %s" % [b.fighters[0].placement,heading],Vector2(1920,415),42,P.PAPER,true)
+		var p1 = b.fighters[0]
+		v.icon("showdown_icon",Vector2(1020,350),115)
+		v.icon(v.musketeer.portrait(p1.id,v.app.session.data),Vector2(1260,350),155)
+		title(v,"P1  第 %d 名" % p1.placement,Vector2(2000,353),86,P.GOLD if p1.placement <= 5 else P.PAPER)
+		v.text(p1.config.displayName+"   ·   "+heading,Vector2(2000,438),35,P.PAPER,true)
 		v.text("伤害排行",Vector2(1000,510),34,P.MUTED)
 		var rows = b.fighters.duplicate()
 		rows.sort_custom(func(a,t): return a.damage_total > t.damage_total or (a.damage_total == t.damage_total and a.slot < t.slot))
@@ -166,3 +169,14 @@ func pause(v) -> void:
 	panel(v,rect,P.GOLD)
 	title(v,"战斗已暂停",rect.get_center()+Vector2(0,-5),45,P.GOLD)
 	v.text("点击“继续”返回竞技场",rect.get_center()+Vector2(0,65),28,P.MUTED,true)
+
+func forbidden(v, rect: Rect2) -> void:
+	if rect.size.x <= 0 or rect.size.y <= 0:
+		return
+	v.draw_rect(rect,Color(0.18,0.32,0.16,0.72))
+	var offset = -rect.size.y
+	while offset < rect.size.x:
+		var start = Vector2(maxf(0,offset),maxf(0,-offset))
+		var end = Vector2(minf(rect.size.x,offset+rect.size.y),minf(rect.size.y,rect.size.x-offset))
+		v.draw_line(rect.position+start,rect.position+end,Color(0.64,0.83,0.28,0.15),7,true)
+		offset += 170

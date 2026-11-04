@@ -67,7 +67,8 @@ func run() -> void:
 	for item in JSON.parse_string(FileAccess.get_file_as_string("res://data/visual_sources.json")):
 		expect(FileAccess.get_sha256(item.path) == item.sha256,"Original visual asset hash "+item.path)
 	expect(app.view.textures["lobby-v2"] != null,"Original lobby raster asset actually loaded")
-	expect(app.view.textures["arena-light-green"] != null and app.view.textures["arena-showdown-wide"] != null,"User's original maps including center logo load in all modes")
+	expect(FileAccess.file_exists("res://assets/arena-light-green.png") and FileAccess.file_exists("res://assets/arena-showdown-wide.png"),"Original maps retained for rollback")
+	expect(app.view.textures["arena-ground"] != null and not app.view.textures.has("arena-showdown-wide"),"New cached native ground loads without retaining unused large GPU backgrounds")
 	bounds("lobby")
 	await capture("lobby")
 	app.slider.value = 0

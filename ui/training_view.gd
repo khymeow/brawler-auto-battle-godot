@@ -24,7 +24,7 @@ func tower(v, b) -> void:
 		# Art is taller than its floor footprint; base centered at collision anchor.
 		v.image("training-king",t.pos+Vector2(0,-50),Vector2(c.displayWidth,c.displayHeight),0,tint)
 		v.bar(Rect2(t.pos+Vector2(-155,145),Vector2(310,20)),float(t.health)/t.max_health,v.RED)
-		v.text("国王塔  %d" % t.health,t.pos+Vector2(0,205),30,Color("10213a"),true)
+		v.shell.title(v,"国王塔  %d" % t.health,t.pos+Vector2(0,205),30,Color.WHITE)
 	else:
 		# Original procedural rubble, not an official destruction animation.
 		for i in 9:
